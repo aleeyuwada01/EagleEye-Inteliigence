@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>EagleEye Nigeria - Intelligence System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              eagle: {
+                950: '#020617', // Main BG
+                900: '#0f172a', // Deep Navy
+                800: '#1e293b', // Panel BG
+                700: '#334155', // Border
+                600: '#475569', // Light Border
+                500: '#3b82f6', // Primary Blue
+                400: '#60a5fa', // Accent Blue
+                alert: '#ef4444', // Red
+                warning: '#f59e0b', // Amber
+                success: '#10b981', // Emerald
+              }
+            },
+            fontSize: {
+                'xxs': '0.65rem'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #020617;
+        color: #e2e8f0;
+        overflow: hidden; /* Prevent page scrolling for desktop app feel */
+      }
+      /* Custom Scrollbar for Panels */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-thin::-webkit-scrollbar {
+          width: 6px;
+          height: 6px;
+      }
+      .scrollbar-thin::-webkit-scrollbar-track {
+          background: #0f172a;
+      }
+      .scrollbar-thin::-webkit-scrollbar-thumb {
+          background: #334155;
+          border-radius: 3px;
+      }
+      .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+          background: #475569;
+      }
+      /* Leaflet Customization */
+      .leaflet-container {
+        background: #020617 !important;
+      }
+      .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+        background: #0f172a !important;
+        color: #e2e8f0 !important;
+        border: 1px solid #334155;
+        border-radius: 4px;
+      }
+
+      /* PRINT STYLES FOR FORMAL REPORTING */
+      @media print {
+        @page { margin: 0.5cm; size: auto; }
+        body { 
+            background-color: white !important; 
+            color: black !important; 
+            overflow: visible !important; 
+        }
+        /* Hide UI elements */
+        header, aside, .no-print, button, .leaflet-control { 
+            display: none !important; 
+        }
+        /* Style the Report Container */
+        .printable-report { 
+            display: block !important; 
+            position: static !important;
+            width: 100% !important; 
+            height: auto !important; 
+            z-index: 9999;
+            background: white !important;
+            color: black !important;
+            padding: 0;
+            overflow: visible !important;
+        }
+        /* Force text colors to black for readability */
+        .text-slate-300, .text-slate-400, .text-slate-500, .text-white { 
+            color: #1a1a1a !important; 
+        }
+        /* Reset background colors for ink saving */
+        .bg-eagle-950, .bg-eagle-900, .bg-eagle-800 { 
+            background: white !important; 
+            border: 1px solid #ccc !important; 
+            box-shadow: none !important;
+        }
+        /* Ensure graphs/images print */
+        img { max-width: 100% !important; }
+        
+        /* Show explicit print headers */
+        .print-header { display: block !important; margin-bottom: 20px; border-bottom: 2px solid black; padding-bottom: 10px; }
+      }
+      .print-header { display: none; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
